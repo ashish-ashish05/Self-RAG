@@ -206,14 +206,20 @@ When retrieval is insufficient, the system can rewrite the query and attempt ret
 
 This feedback-driven architecture helps make the RAG pipeline more **adaptive, grounded, and self-correcting**.
 
-## Resume Highlights
+## Key Takeaways
 
-* Built a Self-RAG pipeline using **LangGraph** with adaptive retrieval, reflection, and iterative answer refinement.
-* Implemented conditional retrieval to dynamically determine whether external knowledge is required before generation.
-* Developed semantic document retrieval using **Google Gemini Embeddings, FAISS, and RecursiveCharacterTextSplitter** over multiple PDF knowledge sources.
-* Engineered LLM-based document relevance filtering and context-aware answer generation to improve retrieval precision.
-* Built verification modules to assess answer grounding (**IsSUP**), revise unsupported responses, and evaluate final answer usefulness.
-* Implemented automatic query rewriting for retrieval retries, improving response quality when initial retrieval produced insufficient evidence.
+This project demonstrates how a RAG system can move beyond a fixed **retrieve → generate** pipeline by introducing feedback and evaluation at multiple stages.
+
+The implementation focuses on:
+
+- **Adaptive retrieval** — deciding when document retrieval is necessary.
+- **Retrieval evaluation** — grading retrieved documents for relevance before generation.
+- **Grounded generation** — using retrieved context as evidence for responses.
+- **Self-verification** — checking whether generated answers are supported by the retrieved context.
+- **Iterative refinement** — revising answers when they are not adequately supported.
+- **Query optimization** — rewriting queries when the initial retrieval does not provide useful context.
+
+The workflow is orchestrated using **LangGraph**, allowing retrieval, generation, evaluation, and refinement steps to be connected through conditional paths and feedback loops.
 
 ## References
 
